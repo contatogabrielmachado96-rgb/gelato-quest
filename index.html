@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gelato Quest</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="login-page" class="page active">
+    <div class="login-container">
+      <div class="logo-area">
+        <div class="logo-icon">🍦</div>
+        <h1>Gelato Quest</h1>
+        <p class="tagline">Sua gelateria favorita</p>
+      </div>
+      <form id="login-form" class="login-form" novalidate>
+        <div class="form-group">
+          <label for="username">Usuário</label>
+          <input
+            id="username"
+            type="text"
+            placeholder="Digite seu usuário"
+            autocomplete="username"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <div class="password-wrapper">
+            <input
+              id="password"
+              type="password"
+              placeholder="Digite sua senha"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="toggle-pw" aria-label="Mostrar senha" id="toggle-pw">
+              <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="eye-off-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+        </div>
+        <p id="login-error" class="error-msg" aria-live="polite"></p>
+        <button type="submit" class="btn-primary" id="login-btn">
+          <span class="btn-text">Entrar</span>
+          <span class="btn-spinner" style="display:none">⏳</span>
+        </button>
+      </form>
+      <p class="hint">Dica: usuário <strong>gelato</strong> · senha <strong>quest123</strong></p>
+    </div>
+  </div>
+
+  <!-- APP (pós-login) -->
+  <div id="app-page" class="page">
+
+    <!-- TOP NAV -->
+    <header class="navbar">
+      <div class="nav-logo">
+        <span>🍦</span>
+        <span class="nav-brand">Gelato Quest</span>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-target="section-menu">Cardápio</button>
+        <button class="nav-btn" data-target="section-store">Loja Virtual</button>
+        <button class="nav-btn" data-target="section-account">Minha Conta</button>
+      </nav>
+      <button class="btn-logout" id="logout-btn" title="Sair">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sair
+      </button>
+      <!-- hamburger mobile -->
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <!-- MOBILE DRAWER -->
+    <div class="mobile-nav" id="mobile-nav">
+      <button class="nav-btn active" data-target="section-menu">🍧 Cardápio</button>
+      <button class="nav-btn" data-target="section-store">🛍️ Loja Virtual</button>
+      <button class="nav-btn" data-target="section-account">👤 Minha Conta</button>
+      <button class="btn-logout mobile-logout" id="mobile-logout-btn">Sair</button>
+    </div>
+
+    <main class="content">
+
+      <!-- ===== CARDÁPIO ===== -->
+      <section id="section-menu" class="section active">
+        <div class="section-header">
+          <h2>Nosso Cardápio</h2>
+          <p>Sabores artesanais feitos com ingredientes selecionados</p>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="classico">Clássicos</button>
+          <button class="filter-btn" data-filter="frutas">Frutas</button>
+          <button class="filter-btn" data-filter="especial">Especiais</button>
+        </div>
+
+        <div class="card-grid" id="menu-grid">
+          <!-- rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ===== LOJA VIRTUAL ===== -->
+      <section id="section-store" class="section">
+        <div class="section-header">
+          <h2>Loja Virtual</h2>
+          <p>Produtos e combos especiais para pedir online</p>
+        </div>
+
+        <div class="store-layout">
+          <aside class="store-sidebar">
+            <h3>Categorias</h3>
+            <ul class="category-list">
+              <li class="cat-item active" data-cat="todos">Todos os produtos</li>
+              <li class="cat-item" data-cat="gelato">Gelatos</li>
+              <li class="cat-item" data-cat="combo">Combos</li>
+              <li class="cat-item" data-cat="acessorio">Acessórios</li>
+            </ul>
+          </aside>
+
+          <div class="store-main">
+            <div class="search-bar">
+              <input id="store-search" type="search" placeholder="🔍  Buscar produto…" />
+            </div>
+            <div class="card-grid" id="store-grid">
+              <!-- rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- CART SIDEBAR -->
+        <div class="cart-fab" id="cart-fab">
+          🛒 <span id="cart-count">0</span>
+        </div>
+        <div class="cart-drawer" id="cart-drawer">
+          <div class="cart-header">
+            <h3>Carrinho</h3>
+            <button id="cart-close">✕</button>
+          </div>
+          <ul id="cart-list" class="cart-list"></ul>
+          <div class="cart-footer">
+            <p class="cart-total">Total: <strong id="cart-total">R$ 0,00</strong></p>
+            <button class="btn-primary" id="checkout-btn">Finalizar Pedido</button>
+          </div>
+        </div>
+        <div class="cart-overlay" id="cart-overlay"></div>
+      </section>
+
+      <!-- ===== MINHA CONTA ===== -->
+      <section id="section-account" class="section">
+        <div class="section-header">
+          <h2>Minha Conta</h2>
+          <p>Gerencie suas informações e acompanhe seus pedidos</p>
+        </div>
+
+        <div class="account-layout">
+
+          <div class="account-card profile-card">
+            <div class="avatar">G</div>
+            <div class="profile-info">
+              <h3 id="acc-name">Gelato User</h3>
+              <p id="acc-email">gelato@gelatoquesta.com.br</p>
+              <span class="badge">Cliente Premium</span>
+            </div>
+            <button class="btn-secondary" id="edit-profile-btn">Editar Perfil</button>
+          </div>
+
+          <!-- EDIT FORM (hidden by default) -->
+          <div class="account-card edit-form-card" id="edit-form-card" style="display:none">
+            <h3>Editar Perfil</h3>
+            <form id="edit-profile-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Nome</label>
+                  <input id="edit-name" type="text" value="Gelato User" />
+                </div>
+                <div class="form-group">
+                  <label>E-mail</label>
+                  <input id="edit-email" type="email" value="gelato@gelatoquesta.com.br" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Telefone</label>
+                  <input id="edit-phone" type="tel" placeholder="(11) 99999-9999" />
+                </div>
+                <div class="form-group">
+                  <label>Data de nascimento</label>
+                  <input id="edit-birth" type="date" />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">Salvar</button>
+                <button type="button" class="btn-secondary" id="cancel-edit-btn">Cancelar</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="account-card stats-card">
+            <div class="stat">
+              <span class="stat-num">12</span>
+              <span class="stat-label">Pedidos</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">840</span>
+              <span class="stat-label">Pontos</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">R$ 357</span>
+              <span class="stat-label">Gasto total</span>
+            </div>
+          </div>
+
+          <div class="account-card orders-card">
+            <h3>Pedidos Recentes</h3>
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Produtos</th>
+                  <th>Data</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#1042</td>
+                  <td>Pistache + Morango</td>
+                  <td>03/06/2026</td>
+                  <td>R$ 29,90</td>
+                  <td><span class="status delivered">Entregue</span></td>
+                </tr>
+                <tr>
+                  <td>#1038</td>
+                  <td>Combo Família</td>
+                  <td>28/05/2026</td>
+                  <td>R$ 54,90</td>
+                  <td><span class="status delivered">Entregue</span></td>
+                </tr>
+                <tr>
+                  <td>#1031</td>
+                  <td>Limão Siciliano x2</td>
+                  <td>20/05/2026</td>
+                  <td>R$ 19,80</td>
+                  <td><span class="status delivered">Entregue</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="account-card address-card">
+            <h3>Endereço de Entrega</h3>
+            <p class="address-text">Rua das Flores, 128 — Apto 34<br />Jardim Primavera · São Paulo · SP<br />CEP 01234-567</p>
+            <button class="btn-secondary">Alterar endereço</button>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- SUCCESS TOAST -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
