@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Conta | Planta de Pote</title>
+    <meta name="description" content="Entre ou crie sua conta para organizar compras de micropropagação vegetal, salvar listas por protocolo e acompanhar pedidos.">
+    <meta name="theme-color" content="#24322c">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Conta | Planta de Pote">
+    <meta property="og:description" content="Área do cliente: histórico de pedidos, preferências de cultura e reposições rápidas.">
+    <meta property="og:locale" content="pt_BR">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324322c'/%3E%3Cpath d='M16 8v16M16 14c-3-2-6-1-6-1s0 4 3 4 3-3 3-3zm0 0c3-2 6-1 6-1s0 4-3 4-3-3-3-3z' stroke='%23dff2e6' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Planta de Pote</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu de navegação">
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="index.html">Início</a>
+          <a href="produtos.html">Produtos</a>
+          <a href="guia.html">Guia</a>
+          <a href="guia.html#contato">Contato</a>
+          <a class="account-link" href="conta.html" aria-current="page">Entrar</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="conteudo">
+      <section class="account-hero">
+        <div>
+          <span class="eyebrow">área do cliente</span>
+          <h1>Entre ou crie sua conta.</h1>
+          <p>Organize compras de micropropagação vegetal, salve listas por protocolo e acompanhe pedidos de meios, frascos e reguladores.</p>
+        </div>
+        <div class="account-benefits">
+          <article>
+            <div class="icon-jar" aria-hidden="true"></div>
+            <strong>Histórico de pedidos</strong>
+            <span>Consulte compras e orçamentos por lote.</span>
+          </article>
+          <article>
+            <div class="icon-jar" aria-hidden="true"></div>
+            <strong>Preferências de cultura</strong>
+            <span>Salve espécie, fase e escala de trabalho.</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section auth-grid">
+        <form class="auth-card" id="login" novalidate>
+          <span class="eyebrow">login</span>
+          <h2>Entrar</h2>
+          <label class="field">
+            E-mail
+            <input type="email" name="email" placeholder="voce@email.com" autocomplete="email" required>
+          </label>
+          <label class="field">
+            Senha
+            <input type="password" name="senha" placeholder="Sua senha" autocomplete="current-password" required minlength="6">
+          </label>
+          <div class="form-row">
+            <label class="check-field">
+              <input type="checkbox" name="lembrar">
+              Manter conectado
+            </label>
+            <a href="#cadastro">Criar conta</a>
+          </div>
+          <button class="button" type="submit">Entrar na conta</button>
+          <p class="form-feedback" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <form class="auth-card" id="cadastro" novalidate>
+          <span class="eyebrow">cadastro</span>
+          <h2>Criar cadastro</h2>
+          <label class="field">
+            Nome
+            <input type="text" name="nome" placeholder="Seu nome" autocomplete="name" required>
+          </label>
+          <label class="field">
+            E-mail
+            <input type="email" name="email" placeholder="voce@email.com" autocomplete="email" required>
+          </label>
+          <label class="field">
+            Senha
+            <input type="password" name="senha" placeholder="Crie uma senha" autocomplete="new-password" required minlength="6">
+          </label>
+          <label class="field">
+            Interesse principal
+            <select name="interesse">
+              <option>Meios de cultura</option>
+              <option>Frascos e tampas</option>
+              <option>Reguladores vegetais</option>
+              <option>Kit completo de bancada</option>
+            </select>
+          </label>
+          <label class="check-field">
+            <input type="checkbox" name="newsletter">
+            Receber novidades de insumos e reposições
+          </label>
+          <button class="button" type="submit">Criar cadastro</button>
+          <p class="form-feedback" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Planta de Pote</a>
+        <nav class="footer-links" aria-label="Rodapé">
+          <a href="produtos.html">Produtos</a>
+          <a href="guia.html">Guia</a>
+          <a href="guia.html#contato">Contato</a>
+          <a href="conta.html">Entrar</a>
+        </nav>
+        <p>cultivo pequeno, presença grande · <span data-year></span></p>
+      </div>
+    </footer>
+    <script src="app.js" defer></script>
+  </body>
+</html>
